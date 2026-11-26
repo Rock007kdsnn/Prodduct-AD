@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face { font-family:'Cinzel'; src:url('assets/fonts/cinzel-latin-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Cinzel'; src:url('assets/fonts/cinzel-latin-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Cinzel'; src:url('assets/fonts/cinzel-latin-700-normal.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Cormorant'; src:url('assets/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Cormorant'; src:url('assets/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'CormorantI'; src:url('assets/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2'); font-weight:400; font-style:italic; }
+  :root { --gold:#d4af5f; --gold-bright:#f3d488; --emerald:#0d3b24; --ink:#f5ecd9; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; font-family:'Cormorant',serif; }
+  .scene { position:absolute; inset:0; overflow:hidden; }
+
+  /* ---------- SCENE 1 : architecture ---------- */
+  #s1 { background:radial-gradient(130% 80% at 50% 60%, #0b1f14 0%, #050a07 50%, #000 100%); perspective:1400px; overflow:hidden; }
+  #arch { position:absolute; left:50%; top:46%; width:0; height:0; transform-style:preserve-3d; }
+  .col { position:absolute; width:340px; height:2100px; left:-170px; top:-1050px;
+    background:linear-gradient(180deg, rgba(16,52,34,.92) 0%, rgba(8,26,17,.94) 60%, rgba(4,12,8,.96) 100%);
+    border:2px solid transparent;
+    border-image:linear-gradient(180deg, rgba(212,175,95,.85), rgba(120,84,30,.35), rgba(212,175,95,.7)) 1;
+    box-shadow:0 0 60px rgba(212,175,95,.12), inset 0 0 80px rgba(0,0,0,.55); }
+  .col .edge { position:absolute; left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, rgba(243,212,136,.8), transparent); }
+  #archFloor { position:absolute; left:0; right:0; bottom:0; height:640px;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(10,26,17,.75) 34%, #010503 100%); }
+  #archSweep { position:absolute; inset:0; background:linear-gradient(100deg, transparent 36%, rgba(255,232,175,.14) 49%, rgba(255,238,190,.26) 51%, rgba(255,232,175,.14) 53%, transparent 66%); mix-blend-mode:screen; }
+
+  /* ---------- SCENE 2 : emblem ---------- */
+  #s2 { background:radial-gradient(120% 80% at 50% 44%, #10190f 0%, #050705 52%, #000 100%); }
+  #embWrap { position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); }
+  #embGlow { position:absolute; left:50%; top:40%; width:1200px; height:1200px; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(212,166,84,.32) 0%, rgba(120,80,26,.1) 45%, rgba(0,0,0,0) 70%); }
+  #s2 .rule { position:absolute; left:50%; width:520px; height:1px; transform:translateX(-50%);
+    background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  #s2brand { position:absolute; left:0; right:0; top:58.5%; text-align:center; }
+  #s2brand img { width:740px; display:block; margin:0 auto; }
+  #s2tag { position:absolute; left:0; right:0; top:64.8%; text-align:center; }
+  #s2tag img { width:250px; display:block; margin:0 auto; }
+  #embSweep { position:absolute; inset:0; background:linear-gradient(105deg, transparent 32%, rgba(255,236,190,.24) 48%, rgba(255,242,200,.4) 50%, rgba(255,236,190,.24) 52%, transparent 68%); mix-blend-mode:screen; opacity:0; }
+
+  /* ---------- SCENE 3 : transformation ---------- */
+  #s3 { background:radial-gradient(115% 72% at 50% 56%, #0d1509 0%, #040603 55%, #000 100%); }
+  #s3glow { position:absolute; left:50%; top:52%; width:1500px; height:1500px; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(190,208,110,.34) 0%, rgba(110,130,52,.14) 45%, rgba(0,0,0,0) 72%); }
+  .s3shot { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; }
+  .s3shot img { filter:drop-shadow(0 40px 80px rgba(0,0,0,.8)) brightness(1.12); }
+
+  /* ---------- SCENE 4 : pedestal ---------- */
+  #s4 { background:radial-gradient(125% 80% at 50% 58%, #101c13 0%, #050806 52%, #000 100%); }
+  #s4glow { position:absolute; left:50%; top:50%; width:1400px; height:1400px; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(196,148,62,.34) 0%, rgba(96,68,22,.12) 46%, rgba(0,0,0,0) 72%); }
+  #s4 .platform { position:absolute; left:50%; top:1168px; width:820px; height:130px; transform:translateX(-50%);
+    background:radial-gradient(50% 55% at 50% 42%, rgba(212,175,95,.5) 0%, rgba(96,70,24,.32) 45%, rgba(0,0,0,0) 75%);
+    border-radius:50%; filter:blur(2px); }
+  #s4 .platformEdge { position:absolute; left:50%; top:1176px; width:700px; height:110px; transform:translateX(-50%);
+    border-radius:50%; border-top:2px solid rgba(243,212,136,.55); filter:blur(1px); }
+  #s4 .floorRef { position:absolute; left:0; right:0; top:1200px; bottom:0;
+    background:linear-gradient(180deg, rgba(16,24,18,.72), #000 80%); }
+  #bWrap4 { position:absolute; left:50%; top:33.5%; transform:translate(-50%,-50%); }
+  #bottle4 { display:block; }
+  #refl4 { position:absolute; left:0; top:100%; transform:scaleY(-1);
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.1) 30%, transparent 55%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.1) 30%, transparent 55%);
+    filter:blur(8px) brightness(.7); }
+  #s4sweep { position:absolute; inset:0; background:linear-gradient(112deg, transparent 34%, rgba(255,232,175,.2) 48%, rgba(255,238,190,.34) 50%, rgba(255,232,175,.2) 52%, transparent 66%); mix-blend-mode:screen; opacity:0; }
+  #s4rimL { position:absolute; left:-280px; top:22%; width:900px; height:1400px;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(22,84,52,.5) 0%, rgba(10,36,24,.14) 55%, rgba(0,0,0,0) 75%); filter:blur(30px); }
+  #s4rimR { position:absolute; right:-300px; top:18%; width:980px; height:1500px;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(216,164,66,.4) 0%, rgba(118,80,26,.13) 55%, rgba(0,0,0,0) 76%); filter:blur(30px); }
+
+  /* ---------- SCENE 5 : box + endcard ---------- */
+  #s5 { background:radial-gradient(130% 82% at 50% 55%, #0e1a12 0%, #050805 52%, #000 100%); }
+  #s5glow { position:absolute; left:50%; top:46%; width:1500px; height:1400px; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(206,156,64,.3) 0%, rgba(90,70,24,.11) 46%, rgba(0,0,0,0) 72%); }
+  #duoWrap { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:940px; height:1000px; }
+  #box5 { position:absolute; right:-30px; top:230px; width:470px; transform:rotate(-4deg); z-index:1; filter:drop-shadow(0 30px 70px rgba(0,0,0,.75)) brightness(.96); }
+  #b5wrap { position:absolute; left:10px; top:-40px; z-index:2; }
+  #bottle5 { display:block; width:470px; filter:drop-shadow(0 30px 80px rgba(0,0,0,.8)); }
+  #refl5 { position:absolute; left:0; top:100%; transform:scaleY(-1); width:470px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.1) 30%, transparent 55%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.1) 30%, transparent 55%);
+    filter:blur(8px) brightness(.7); }
+  #endcard5 { position:absolute; left:0; right:0; bottom:165px; text-align:center; }
+  #brand5 { width:817px; display:block; margin:0 auto; }
+  #frag5 { width:657px; display:block; margin:26px auto 0; }
+  #rule5 { width:280px; height:1px; margin:34px auto 0; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  #tag5 { width:670px; display:block; margin:34px auto 0; }
+
+  .smoke { position:absolute; width:900px; height:900px; opacity:0; filter:blur(26px); will-change:transform,opacity; }
+  #grade { position:absolute; inset:0; pointer-events:none; background:radial-gradient(135% 95% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #fades { position:absolute; inset:0; background:#000; pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920" data-fps="30">
+
+  <!-- SCENE 1 -->
+  <div class="scene" id="s1">
+    <div id="arch"></div>
+    <div id="archFloor"></div>
+    <div id="archSweep"></div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene" id="s2">
+    <div id="embGlow"></div>
+    <div id="embWrap"><img src="assets/emblem.png" style="width:420px; display:block; filter:drop-shadow(0 0 40px rgba(212,166,84,.55));" /></div>
+    <div class="rule" id="s2rule1" style="top:56.5%;"></div>
+    <div id="s2brand"><img src="assets/txt_brand.png" /></div>
+    <div class="rule" id="s2rule2" style="top:64%;"></div>
+    <div id="s2tag"><img src="assets/txt_parfum.png" /></div>
+    <div id="embSweep"></div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="scene" id="s3">
+    <div id="s3glow"></div>
+    <div class="s3shot" id="s3a"><img src="assets/cut_low_angle.png" style="width:760px;" /></div>
+    <div class="s3shot" id="s3b"><img src="assets/cut_open_nozzle.png" style="width:700px;" /></div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene" id="s4">
+    <div id="s4rimL"></div>
+    <div id="s4rimR"></div>
+    <div id="s4glow"></div>
+    <div class="platform"></div>
+    <div class="platformEdge"></div>
+    <div class="floorRef"></div>
+    <div id="bWrap4">
+      <img id="bottle4" src="assets/cut_three_quarter.png" style="width:540px;" />
+      <img id="refl4" src="assets/cut_three_quarter.png" style="width:540px;" />
+    </div>
+    <div id="s4sweep"></div>
+  </div>
+
+  <!-- SCENE 5 -->
+  <div class="scene" id="s5">
+    <div id="s5glow"></div>
+    <div id="duoWrap">
+      <img id="box5" src="assets/cut_packaging.png" />
+      <div id="b5wrap">
+        <img id="bottle5" src="assets/cut_three_quarter.png" />
+        <img id="refl5" src="assets/cut_three_quarter.png" />
+      </div>
+    </div>
+    <div id="endcard5">
+      <img id="brand5" src="assets/txt_brand.png" />
+      <img id="frag5" src="assets/txt_frag.png" />
+      <div id="rule5"></div>
+      <img id="tag5" src="assets/txt_tagline.png" />
+    </div>
+  </div>
+
+  <div class="scene" id="smokes" style="pointer-events:none;"></div>
+  <div id="grade"></div>
+  <div id="fades"></div>
+</div>
+
+<script>
+  const W = 1080, H = 1920;
+  const tl = gsap.timeline({ paused: true });
+
+  /* smoke */
+  const smokes = document.getElementById('smokes');
+  const puffs = [];
+  for (let i = 0; i < 4; i++) {
+    const im = document.createElement('img');
+    im.className = 'smoke'; im.src = 'assets/smoke.png';
+    smokes.appendChild(im); puffs.push(im);
+  }
+  /* motes */
+  const motes = [];
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'mote';
+    const s = gsap.utils.random(3, 14);
+    d.style.width = s + 'px'; d.style.height = s + 'px';
+    d.style.borderRadius = '50%';
+    d.style.background = 'radial-gradient(circle, rgba(255,222,150,.95) 0%, rgba(212,166,84,.55) 45%, rgba(212,166,84,0) 72%)';
+    d.style.position = 'absolute'; d.style.opacity = '0';
+    smokes.appendChild(d); motes.push(d);
+  }
+  motes.forEach((m) => {
+    const x0 = gsap.utils.random(40, W - 40), y0 = gsap.utils.random(H * 0.3, H * 0.9);
+    const drift = gsap.utils.random(-60, 60), rise = gsap.utils.random(120, 380);
+    tl.fromTo(m, { x: x0, y: y0, opacity: 0 },
+      { opacity: gsap.utils.random(0.2, 0.7), duration: gsap.utils.random(1.2, 2.2), ease: 'sine.inOut' }, gsap.utils.random(4, 12));
+    tl.to(m, { x: x0 + drift, y: y0 - rise, duration: gsap.utils.random(5, 8), ease: 'none' }, '<');
+    tl.to(m, { opacity: 0, duration: 1.3, ease: 'sine.in' }, '>2.2');
+  });
+
+  /* brand image reveal (no letterSpacing — layout-stable) */
+  tl.fromTo('#s2brand img', { opacity: 0, y: 34, scale: 1.05, filter: 'blur(5px)' },
+    { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power2.out' }, 5.15);
+
+  /* ---------- SCENE 1 (0 – 3.6s) architectural glide ---------- */
+  const arch = document.getElementById('arch');
+  const cols = [];
+  const colXs = [-3, -1.75, -0.55, 0.7, 1.9, 3.1];
+  colXs.forEach((gx, i) => {
+    const c = document.createElement('div');
+    c.className = 'col';
+    c.style.transform = 'translate3d(' + (gx * 360) + 'px,0,' + (-1200 - (i % 3) * 340) + 'px)';
+    const e = document.createElement('div'); e.className = 'edge'; e.style.top = '30%'; c.appendChild(e);
+    const e2 = document.createElement('div'); e2.className = 'edge'; e2.style.top = '70%'; c.appendChild(e2);
+    arch.appendChild(c); cols.push(c);
+  });
+  tl.fromTo('#s1', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.out' }, 0);
+  tl.fromTo('#arch', { z: -900, rotationY: -5 }, { z: 620, rotationY: 0, duration: 3.6, ease: 'sine.inOut' }, 0);
+  tl.fromTo('#archSweep', { xPercent: -55 }, { xPercent: 55, duration: 3.0, ease: 'sine.inOut' }, 0.5);
+
+  /* S1 -> S2 : architecture recedes into glow (overlapped) */
+  tl.to('#arch', { z: 1400, opacity: 0, duration: 1.1, ease: 'sine.in' }, 2.9);
+  tl.to('#s1', { opacity: 0, duration: 0.8, ease: 'sine.inOut' }, 3.3);
+
+  /* ---------- SCENE 2 (3.6 – 7.4s) emblem + brand ---------- */
+  tl.fromTo('#s2', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.out' }, 3.7);
+  tl.fromTo('#embGlow', { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 2.4, ease: 'sine.out' }, 3.7);
+  tl.fromTo('#embWrap', { opacity: 0, scale: 0.82, filter: 'blur(8px)' },
+    { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power2.out' }, 3.85);
+  tl.fromTo('#embSweep', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'sine.inOut' }, 4.9);
+  tl.to('#embSweep', { opacity: 0, duration: 0.9, ease: 'sine.out' }, 5.4);
+  tl.fromTo('#s2rule1', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.0, ease: 'power2.out' }, 5.0);
+  tl.fromTo('#s2tag img', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 5.9);
+  tl.fromTo('#s2rule2', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.0, ease: 'power2.out' }, 5.6);
+  tl.fromTo('#tag5', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 18.15);
+
+  /* S2 -> S3 : dissolve through light (overlapped) */
+  tl.to('#s2', { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, 6.5);
+  tl.to('#s2', { display: 'none', duration: 0.01 }, 7.45);
+
+  /* ---------- SCENE 3 (7.4 – 11.5s) transformation into product ---------- */
+  tl.fromTo('#s3', { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'sine.out' }, 7.2);
+  tl.fromTo('#s3glow', { opacity: 0.5, scale: 1.25 }, { opacity: 1, scale: 1, duration: 3.4, ease: 'sine.out' }, 7.2);
+  tl.fromTo('#s3a', { opacity: 0, y: 130, scale: 1.12 },
+    { opacity: 1, y: 0, scale: 1, duration: 1.6, ease: 'sine.out' }, 7.4);
+  tl.to('#s3a', { opacity: 0, duration: 0.8, ease: 'sine.inOut' }, 10.0);
+  tl.fromTo('#s3b', { opacity: 0, y: -110, scale: 1.1 },
+    { opacity: 1, y: 0, scale: 1, duration: 1.6, ease: 'sine.out' }, 10.05);
+  tl.fromTo(puffs[0], { x: -460, y: H * 0.68, opacity: 0, scale: 1.6 },
+    { x: 340, y: H * 0.42, opacity: 0.42, scale: 2.4, duration: 3.0, ease: 'sine.inOut' }, 8.4);
+  tl.to(puffs[0], { opacity: 0, duration: 1.2 }, 11.2);
+
+  /* S3 -> S4 */
+  tl.to('#s3', { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, 11.1);
+  tl.to('#s3', { display: 'none', duration: 0.01 }, 12.05);
+
+  /* ---------- SCENE 4 (11.5 – 16s) pedestal presentation ---------- */
+  tl.set('#bWrap4', { scale: 1.22, transformOrigin: '50% 70%' }, 11.5);
+  tl.fromTo('#s4', { opacity: 0 }, { opacity: 1, duration: 0.85, ease: 'sine.out' }, 11.5);
+  tl.to('#bWrap4', { scale: 1.0, duration: 2.6, ease: 'sine.inOut' }, 11.8);
+  tl.fromTo('#s4glow', { opacity: 0.4 }, { opacity: 1, duration: 2.6, ease: 'sine.out' }, 11.7);
+  tl.fromTo('#s4rimL', { opacity: 0 }, { opacity: 1, duration: 2.2, ease: 'sine.out' }, 12.2);
+  tl.fromTo('#s4rimR', { opacity: 0 }, { opacity: 1, duration: 2.2, ease: 'sine.out' }, 12.7);
+  tl.fromTo('#s4sweep', { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'sine.inOut' }, 13.4);
+  tl.to('#s4sweep', { opacity: 0, duration: 1.0, ease: 'sine.out' }, 13.95);
+  tl.fromTo(puffs[1], { x: 480, y: H * 0.72, opacity: 0, scale: 1.5 },
+    { x: -340, y: H * 0.46, opacity: 0.38, scale: 2.3, duration: 2.8, ease: 'sine.inOut' }, 12.6);
+  tl.to(puffs[1], { opacity: 0, duration: 1.3 }, 15.1);
+  /* subtle orbit parallax */
+  tl.fromTo('#bWrap4', { x: 34 }, { x: -34, duration: 4.2, ease: 'sine.inOut' }, 11.8);
+  tl.fromTo('#s4glow', { x: -44 }, { x: 44, duration: 4.2, ease: 'sine.inOut' }, 11.8);
+
+  /* S4 -> S5 (overlapped, no dead gap) */
+  tl.to('#s4', { opacity: 0, duration: 0.8, ease: 'sine.inOut' }, 15.4);
+  tl.to('#s4', { display: 'none', duration: 0.01 }, 16.25);
+
+  /* ---------- SCENE 5 (15.6 – 20s) box + final brand ---------- */
+  tl.fromTo('#s5', { opacity: 0 }, { opacity: 1, duration: 1.0, ease: 'sine.out' }, 15.6);
+  tl.fromTo('#duoWrap', { y: 90, scale: 1.07 }, { y: 0, scale: 1, duration: 2.8, ease: 'sine.out' }, 16.05);
+  tl.fromTo('#s5glow', { opacity: 0.35, scale: 1.2 }, { opacity: 1, scale: 1, duration: 2.6, ease: 'sine.out' }, 16.0);
+  tl.fromTo('#brand5', { opacity: 0, letterSpacing: '0.62em', filter: 'blur(6px)' },
+    { opacity: 1, letterSpacing: '0.34em', filter: 'blur(0px)', duration: 1.5, ease: 'power2.out' }, 16.9);
+  tl.fromTo('#frag5', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out' }, 17.5);
+  tl.fromTo('#rule5', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.9, ease: 'power2.out' }, 17.9);
+  tl.fromTo('#tag5', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 18.15);
+
+  /* global fades */
+  tl.fromTo('#fades', { opacity: 1 }, { opacity: 0, duration: 0.9, ease: 'sine.out' }, 0);
+  tl.to('#fades', { opacity: 0, duration: 0.01 }, 19.35);
+  tl.to('#fades', { opacity: 1, duration: 0.5, ease: 'sine.in' }, 19.5);
+
+  window.__timelines['main'] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
